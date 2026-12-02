@@ -150,8 +150,7 @@
                           "pagos-virtuales/checkout-web/integrar-flex",
                           "pagos-virtuales/checkout-web/personalizar-checkout",
                           "pagos-virtuales/checkout-web/resultados-y-cierre",
-                          "pagos-virtuales/checkout-web/pruebas-y-produccion",
-                          "pagos-virtuales/checkout-web/debito-automatico"
+                          "pagos-virtuales/checkout-web/pruebas-y-produccion"
                         ]
                       },
                       {
@@ -212,6 +211,13 @@
                           }
                         ]
                       }
+                    ]
+                  },
+                  {
+                    "group": "Servicios adicionales",
+                    "icon": "puzzle-piece",
+                    "pages": [
+                      "pagos-virtuales/checkout-web/debito-automatico"
                     ]
                   },
                   {
