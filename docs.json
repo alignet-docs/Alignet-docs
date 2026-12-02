@@ -235,8 +235,9 @@
                           "command-center/dashboard",
                           "command-center/transacciones",
                           "command-center/comercios",
-                          "command-center/usuarios-y-roles",
-                          "command-center/roles"
+                          "command-center/entidades",
+                          "command-center/catalogos",
+                          "command-center/usuarios-y-roles"
                         ]
                       }
                     ]
