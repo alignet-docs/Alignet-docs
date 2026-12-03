@@ -1052,3 +1052,11 @@ html.dark #navbar a[href^="mailto:postventa.autenticacion@alignet.com"] {
   outline-offset: 4px;
   border-radius: 12px;
 }
+
+/* Command Center guide: rounded images with transparent corners. */
+img[src*="/command-center/guia-2026/"],
+img[src*="%2Fcommand-center%2Fguia-2026%2F"] {
+  border-radius: 18px !important;
+  clip-path: inset(0 round 18px);
+  background: transparent !important;
+}
