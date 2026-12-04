@@ -995,6 +995,82 @@
     {
       "source": "/en/virtual-payments/checkout-web/flex/introduction",
       "destination": "/en/virtual-payments/checkout-web/introduction"
+    },
+    {
+      "source": "/es/prestashop/v2.2/consideraciones-y-recomendaciones",
+      "destination": "/vpos-2/prestashop/recomendaciones-y-produccion"
+    },
+    {
+      "source": "/es/prestashop/v2.2/instalacion-y-activacion",
+      "destination": "/vpos-2/prestashop/instalacion-y-configuracion"
+    },
+    {
+      "source": "/es/prestashop/v2.2/configuracion",
+      "destination": "/vpos-2/prestashop/instalacion-y-configuracion"
+    },
+    {
+      "source": "/es/modal/Working-version",
+      "destination": "/vpos-2/modal"
+    },
+    {
+      "source": "/es/modal/Working-version/requisitos-y-consideraciones-tecnicas",
+      "destination": "/vpos-2/modal/requisitos-y-ambiente"
+    },
+    {
+      "source": "/es/modal/Working-version/consideraciones-para-el-ambiente-de-integracion",
+      "destination": "/vpos-2/modal/requisitos-y-ambiente"
+    },
+    {
+      "source": "/es/modal/Working-version/parametros-de-envio-y-respuesta",
+      "destination": "/vpos-2/modal/parametros-y-respuestas"
+    },
+    {
+      "source": "/es/modal/Working-version/casos-de-prueba",
+      "destination": "/vpos-2/modal/personalizacion-y-pruebas"
+    },
+    {
+      "source": "/es/modal/Working-version/casos-de-prueba-en-ambiente-de-produccion",
+      "destination": "/vpos-2/modal/personalizacion-y-pruebas"
+    },
+    {
+      "source": "/es/modal/Working-version/personalizcion-del-formulario-de-pagos",
+      "destination": "/vpos-2/modal/personalizacion-y-pruebas"
+    },
+    {
+      "source": "/en/modal/Working-version/generate-merchant-keys",
+      "destination": "/en/vpos-2/modal/access-and-keys"
+    },
+    {
+      "source": "/redirect/working-version",
+      "destination": "/vpos-2/redirect"
+    },
+    {
+      "source": "/redirect/working-version/acceso-a-la-plataforma",
+      "destination": "/vpos-2/redirect/acceso-y-llaves"
+    },
+    {
+      "source": "/redirect/working-version/ejemplos-de-conexion",
+      "destination": "/vpos-2/redirect/pruebas-y-ejemplos"
+    },
+    {
+      "source": "/agente-tercero/Working-version/principal",
+      "destination": "/vpos-2/agente-tercero"
+    },
+    {
+      "source": "/alignet-admin-payment/v1/introduccion",
+      "destination": "/vpos-2/vpayment-web"
+    },
+    {
+      "source": "/alignet-admin-payment/v1/busqueda-de-pedidos",
+      "destination": "/vpos-2/vpayment-web/operaciones"
+    },
+    {
+      "source": "/alignet-admin-payment/v1/administracion-de-usuarios",
+      "destination": "/vpos-2/vpayment-web/usuarios-y-seguridad"
+    },
+    {
+      "source": "/alignet-admin-payment/v1/cambia-titulo-de-tu-usuario",
+      "destination": "/vpos-2/vpayment-web/usuarios-y-seguridad"
     }
   ],
   "api": {
