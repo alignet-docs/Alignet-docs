@@ -150,7 +150,21 @@
                           "pagos-virtuales/checkout-web/integrar-flex",
                           "pagos-virtuales/checkout-web/personalizar-checkout",
                           "pagos-virtuales/checkout-web/resultados-y-cierre",
-                          "pagos-virtuales/checkout-web/pruebas-y-produccion"
+                          "pagos-virtuales/checkout-web/pruebas-y-produccion",
+                          {
+                            "group": "Métodos de Pago",
+                            "pages": [
+                              {
+                                "group": "Google Pay™",
+                                "pages": [
+                                  "pagos-virtuales/checkout-web/metodos-de-pago/google-pay/introduccion",
+                                  "pagos-virtuales/checkout-web/metodos-de-pago/google-pay/habilitacion-y-configuracion",
+                                  "pagos-virtuales/checkout-web/metodos-de-pago/google-pay/flujo-de-pago",
+                                  "pagos-virtuales/checkout-web/metodos-de-pago/google-pay/pruebas-y-produccion"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       },
                       {

@@ -1,0 +1,186 @@
+---
+title: "Flujo de pago"
+description: "Conoce cómo Alignet One Flex procesa una transacción con Google Pay."
+---
+
+**Google Pay™** utiliza el flujo habitual de Alignet One Flex. El comprador selecciona una tarjeta, confirma el pago y Alignet gestiona el procesamiento de la transacción.
+
+## Cómo se procesa un pago
+
+El flujo comienza con la preparación habitual de una operación de Checkout Web Flex.
+
+<Steps>
+  <Step title="Prepara la operación">
+    Tu backend prepara los datos necesarios para iniciar la operación siguiendo la integración estándar de Alignet One Flex.
+  </Step>
+  <Step title="Inicializa Flex">
+    Tu frontend inicializa Alignet One Flex con la información de la operación.
+  </Step>
+  <Step title="Selecciona Google Pay">
+    Flex presenta Google Pay cuando el método se encuentra habilitado para el comercio y disponible para el comprador.
+  </Step>
+  <Step title="Elige una tarjeta">
+    Google Payment Sheet muestra las tarjetas Visa y Mastercard compatibles disponibles en la cuenta de Google del comprador.
+  </Step>
+  <Step title="Confirma el pago">
+    El comprador selecciona una tarjeta y confirma la operación desde Google Payment Sheet.
+  </Step>
+  <Step title="Google Pay genera PaymentData">
+    Google Pay genera de forma segura la información de pago correspondiente a la tarjeta seleccionada.
+  </Step>
+  <Step title="Procesamos la transacción">
+    Flex recibe la información de pago y la entrega de forma segura a Alignet para procesar la credencial `PAN_ONLY`, gestionar la autenticación 3D Secure y solicitar la autorización.
+  </Step>
+  <Step title="Recibe el resultado">
+    Flex entrega el resultado de la operación mediante el flujo habitual de Checkout Web.
+  </Step>
+</Steps>
+
+## Información de pago
+
+Después de que el comprador confirma el pago, Google Pay genera un objeto `PaymentData` con la información necesaria para continuar con la transacción.
+
+La información de pago cifrada se encuentra dentro de:
+
+```javascript
+paymentMethodData.tokenizationData.token
+```
+
+<Info>
+  Cuando utilizas Alignet One Flex, no necesitas extraer, almacenar ni enviar manualmente este token. Flex administra la recepción de `PaymentData` y su entrega segura a Alignet.
+</Info>
+
+El procesamiento y descifrado de la información de pago son administrados por Alignet como parte de la integración con Google Pay.
+
+## Procesamiento PAN_ONLY
+
+La integración actual utiliza exclusivamente credenciales `PAN_ONLY`.
+
+Una vez recibida y procesada la información de pago, Alignet continúa la transacción mediante el flujo e-commerce correspondiente.
+
+```text
+Google Pay
+    ↓
+PaymentData
+    ↓
+PAN_ONLY
+    ↓
+3D Secure
+    ↓
+Autorización 
+    ↓
+Visa / Mastercard
+    ↓
+Resultado
+```
+
+<Note>
+  `PAN_ONLY` permite procesar la transacción utilizando la información de la tarjeta seleccionada por el comprador dentro de Google Pay.
+</Note>
+
+## Autenticación 3D Secure
+
+Las transacciones Google Pay procesadas mediante `PAN_ONLY` utilizan el flujo 3D Secure soportado por Alignet antes de continuar con la autorización.
+
+<CardGroup cols={2}>
+  <Card title="Visa Secure" icon="shield-check">
+    Utilizado para la autenticación de las transacciones Visa.
+  </Card>
+
+  <Card title="Mastercard Identity Check" icon="shield-check">
+    Utilizado para la autenticación de las transacciones Mastercard.
+  </Card>
+</CardGroup>
+
+Alignet administra este proceso como parte del procesamiento de la transacción.
+
+<Info>
+  No necesitas realizar una integración 3D Secure adicional específicamente para Google Pay cuando utilizas Alignet One Flex.
+</Info>
+
+## Autorización
+
+Después de completar el flujo de autenticación, Alignet procesa la autorización como una transacción e-commerce.
+
+```text
+PAN_ONLY
+    ↓
+3D Secure
+    ↓
+Autorización
+    ↓
+Visa / Mastercard
+    ↓
+Respuesta
+```
+
+El resultado obtenido continúa mediante el flujo estándar de Alignet One Flex.
+
+## Resultado de la operación
+
+Google Pay utiliza el mismo flujo de resultados disponible para los demás métodos de pago de Alignet One Flex.
+
+Flex entrega el resultado mediante los callbacks configurados durante la inicialización:
+
+```javascript
+function responseCallback(response) {
+  console.log("Resultado del pago", response);
+}
+
+function trackingCallback(trackdata) {
+  console.log("Evento del flujo", trackdata);
+}
+
+function onErrorCallback(error) {
+  console.log("Error en el proceso", error);
+}
+```
+
+<CardGroup cols={3}>
+  <Card title="responseCallback" icon="circle-check">
+    Recibe el resultado de negocio de la operación.
+  </Card>
+
+  <Card title="trackingCallback" icon="chart-line">
+    Permite observar los eventos ocurridos durante el flujo.
+  </Card>
+
+  <Card title="onErrorCallback" icon="triangle-exclamation">
+    Informa los errores técnicos ocurridos durante la ejecución de Flex.
+  </Card>
+</CardGroup>
+
+<Warning>
+  No confirmes un pedido únicamente con el resultado recibido en frontend. Confirma el estado final de la operación desde tu backend siguiendo el flujo estándar de Checkout Web.
+</Warning>
+
+<Card title="Resultados y cierre" icon="circle-check" href="/pagos-virtuales/checkout-web/resultados-y-cierre">
+  Aprende a interpretar los callbacks y confirmar correctamente el resultado de una operación.
+</Card>
+
+## Qué gestiona cada parte
+
+Durante el flujo de Google Pay, cada participante mantiene responsabilidades diferentes.
+
+| Etapa | Tu aplicación | Alignet | Google Pay |
+| --- | :-: | :-: | :-: |
+| Preparar la operación | ✓ |  |  |
+| Inicializar Flex | ✓ |  |  |
+| Presentar Google Pay |  | ✓ |  |
+| Mostrar las tarjetas disponibles |  |  | ✓ |
+| Seleccionar y confirmar la tarjeta |  |  | ✓ |
+| Generar `PaymentData` |  |  | ✓ |
+| Recibir la información de pago |  | ✓ |  |
+| Procesar `PAN_ONLY` |  | ✓ |  |
+| Ejecutar 3D Secure |  | ✓ |  |
+| Procesar la autorización |  | ✓ |  |
+| Entregar el resultado |  | ✓ |  |
+| Confirmar la operación | ✓ | ✓ |  |
+
+## Siguiente paso
+
+Antes de utilizar Google Pay en producción, valida el flujo completo en el ambiente de Pre-Producción.
+
+<Card title="Pruebas y producción" icon="arrow-right" href="/pagos-virtuales/checkout-web/metodos-de-pago/google-pay/pruebas-y-produccion">
+  Revisa los escenarios que debes validar antes de habilitar Google Pay en producción.
+</Card>

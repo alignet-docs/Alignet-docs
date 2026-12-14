@@ -1,0 +1,200 @@
+---
+title: "Pruebas y producción"
+description: "Valida Google Pay en Alignet One Flex antes de habilitarlo en producción."
+---
+
+Antes de utilizar **Google Pay™** en producción, valida el flujo completo en el ambiente de **Pre-Producción** de Alignet One Flex.
+
+<Note>
+  La integración actual admite Google Pay para Web con credenciales `PAN_ONLY` de Visa y Mastercard.
+</Note>
+
+## Ambiente de Pre-Producción
+
+Utiliza el ambiente de Pre-Producción de Alignet One Flex para comprobar el comportamiento de Google Pay antes de habilitar el método en producción.
+
+<CardGroup cols={2}>
+  <Card title="Disponibilidad" icon="circle-check">
+    Verifica que Google Pay se presente cuando el método se encuentre habilitado y disponible para el comprador.
+  </Card>
+
+  <Card title="Payment Sheet" icon="wallet">
+    Valida la apertura de Google Payment Sheet y la selección de una tarjeta compatible.
+  </Card>
+
+  <Card title="Procesamiento" icon="credit-card">
+    Ejecuta transacciones `PAN_ONLY` con Visa y Mastercard.
+  </Card>
+
+  <Card title="Resultado" icon="code">
+    Comprueba que Flex entregue correctamente el resultado de la operación.
+  </Card>
+</CardGroup>
+
+## Tarjetas de prueba
+
+Utiliza las tarjetas habilitadas para Google Pay en el ambiente de Pre-Producción de Alignet.
+
+| Red | Credencial | Disponibilidad |
+| --- | --- | --- |
+| Visa | `PAN_ONLY` | Disponible |
+| Mastercard | `PAN_ONLY` | Disponible |
+| Visa | `CRYPTOGRAM_3DS` | No disponible actualmente |
+| Mastercard | `CRYPTOGRAM_3DS` | No disponible actualmente |
+
+<Info>
+  Utiliza las credenciales habilitadas para el ambiente de pruebas. Las transacciones realizadas en Pre-Producción no deben considerarse operaciones reales.
+</Info>
+
+## Escenarios de prueba
+
+Antes de solicitar la habilitación en producción, valida los principales escenarios del flujo.
+
+### Disponibilidad
+
+Verifica que:
+
+- Google Pay aparezca cuando el método se encuentre habilitado.
+- El método se presente correctamente dentro de Alignet One Flex.
+- Los demás métodos de pago disponibles en Flex continúen funcionando correctamente.
+- Google Pay se presente únicamente cuando se encuentre disponible para el comprador.
+
+### Google Payment Sheet
+
+Verifica que:
+
+- Google Payment Sheet abra correctamente.
+- El comprador pueda seleccionar una tarjeta Visa compatible.
+- El comprador pueda seleccionar una tarjeta Mastercard compatible.
+- El comprador pueda cancelar el flujo y regresar a Flex.
+- La información de la operación se presente correctamente antes de confirmar el pago.
+
+### Procesamiento
+
+Ejecuta al menos los siguientes escenarios:
+
+- Transacción Visa mediante `PAN_ONLY`.
+- Transacción Mastercard mediante `PAN_ONLY`.
+- Autenticación 3D Secure.
+- Transacción aprobada.
+- Transacción denegada.
+- Cancelación del comprador.
+- Error técnico durante el flujo.
+
+### Resultado
+
+Comprueba que tu integración gestione correctamente:
+
+- `responseCallback`
+- `trackingCallback`
+- `onErrorCallback`
+- La confirmación del estado final de la operación desde backend.
+
+<Warning>
+  No confirmes una orden únicamente con la respuesta recibida en frontend. Utiliza el mecanismo de confirmación definido para Checkout Web antes de considerar el pago como completado.
+</Warning>
+
+## Valida la experiencia
+
+Además del procesamiento de la transacción, verifica la experiencia presentada al comprador.
+
+<CardGroup cols={2}>
+  <Card title="Presentación" icon="display">
+    Google Pay debe mostrarse de forma consistente con la experiencia de Alignet One Flex.
+  </Card>
+
+  <Card title="Identificación" icon="wallet">
+    El comprador debe poder identificar claramente Google Pay como método de pago.
+  </Card>
+
+  <Card title="Información" icon="receipt">
+    La información de la operación debe presentarse correctamente antes de confirmar el pago.
+  </Card>
+
+  <Card title="Resultado" icon="circle-check">
+    El resultado debe continuar mediante la experiencia habitual de Checkout Web.
+  </Card>
+</CardGroup>
+
+<Info>
+  La presentación de Google Pay debe respetar los recursos y lineamientos oficiales definidos por Google.
+</Info>
+
+## Checklist antes de producción
+
+Utiliza esta lista para verificar que el flujo se encuentre listo antes de solicitar la habilitación.
+
+- [ ] Google Pay está habilitado en Pre-Producción.
+- [ ] Google Pay se presenta correctamente dentro de Flex.
+- [ ] Google Payment Sheet abre correctamente.
+- [ ] Se validó una tarjeta Visa mediante `PAN_ONLY`.
+- [ ] Se validó una tarjeta Mastercard mediante `PAN_ONLY`.
+- [ ] Se validó la autenticación 3D Secure.
+- [ ] Se validó una transacción aprobada.
+- [ ] Se validó una transacción denegada.
+- [ ] Se validó la cancelación del comprador.
+- [ ] Se validó el manejo de errores técnicos.
+- [ ] Los callbacks funcionan correctamente.
+- [ ] El estado final de la operación se confirma desde backend.
+- [ ] Los demás métodos de pago de Flex continúan funcionando correctamente.
+- [ ] La experiencia cumple con los lineamientos aplicables de Google Pay.
+
+## Habilitación en producción
+
+Una vez completadas las pruebas, Google Pay puede habilitarse para el comercio en producción.
+
+<Steps>
+  <Step title="Completa las pruebas">
+    Valida el flujo de Google Pay en el ambiente de Pre-Producción de Alignet One Flex.
+  </Step>
+  <Step title="Verifica la integración">
+    Confirma que el procesamiento, los callbacks y la confirmación desde backend funcionen correctamente.
+  </Step>
+  <Step title="Revisa la experiencia">
+    Verifica la presentación de Google Pay y la información mostrada al comprador.
+  </Step>
+  <Step title="Solicita la habilitación">
+    Solicita a Alignet la activación de Google Pay para el comercio en producción.
+  </Step>
+  <Step title="Valida producción">
+    Una vez habilitado, confirma que Google Pay se encuentre disponible y que el flujo funcione correctamente dentro de Alignet One Flex.
+  </Step>
+</Steps>
+
+## Configuración de producción
+
+La configuración técnica necesaria para procesar Google Pay en producción es administrada por **Alignet One Flex**.
+
+<CardGroup cols={2}>
+  <Card title="Gateway" icon="building-columns">
+    Alignet administra su configuración como gateway de Google Pay.
+  </Card>
+
+  <Card title="Credenciales" icon="key">
+    Alignet administra las credenciales y componentes criptográficos necesarios para el procesamiento.
+  </Card>
+
+  <Card title="Procesamiento" icon="shield-check">
+    Alignet procesa de forma segura las credenciales `PAN_ONLY`.
+  </Card>
+
+  <Card title="Autorización" icon="credit-card">
+    Las operaciones continúan mediante el procesamiento e-commerce correspondiente.
+  </Card>
+</CardGroup>
+
+<Info>
+  No necesitas administrar las claves criptográficas de Alignet, configurar el gateway ni modificar directamente la integración con Google Pay para pasar de Pre-Producción a producción.
+</Info>
+
+## Recursos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Flujo de pago" icon="arrow-left" href="/pagos-virtuales/checkout-web/metodos-de-pago/google-pay/flujo-de-pago">
+    Revisa cómo se procesa una transacción con Google Pay.
+  </Card>
+
+  <Card title="Pruebas y producción de Flex" icon="flask" href="/pagos-virtuales/checkout-web/pruebas-y-produccion">
+    Consulta las validaciones generales de Alignet One Flex antes de salir a producción.
+  </Card>
+</CardGroup>
