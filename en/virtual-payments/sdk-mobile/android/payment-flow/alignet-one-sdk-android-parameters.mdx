@@ -53,7 +53,7 @@ Open complete board
 | state            | String                                                                                                                                               | 15        | Status / Department                                                                                         | Yes |
 | country          | String                                                                                                                                               | 2         | Country code in letter. ISO3166. Tube: <ul><li>Peru → PE</li></ul>                                        | Yes |
 
-###### **PAYMEIdentityDocument**
+#### **PAYMEIdentityDocument**
 
 Open complete board
 
@@ -124,7 +124,7 @@ Open complete board
 | processorResponse | String                                                                                                                                                      | 500       | JSON String with a response from the processor.                                                      | No |
 | lifecycle         | [Array PAYMETransactionLifecycle](#paymetransactionlifecycle) | -         | Array of times and states by which I pass the transaction                                                 | Yes |
 
-##### PAYMEPaymentMethod
+#### PAYMEPaymentMethod
 
 Open complete board
 
@@ -133,7 +133,7 @@ Open complete board
 | name          | String   | -         | Payment method used to approve the transaction: <ul><li>CARD</li><li>YAPE</li><li>QR</li><li>CUOTEALO</li><li>BANK\_TRANSFER</li><li>PAGO\_EFECTIVO</li></ul> | Yes |
 | methodDetail  | String   | 500       | JSON String that contains information from the card used for authorization, these data are available in methods CARD - YAPE - QR.                               | No |
 
-##### PAYMETransactionLifecycle
+#### PAYMETransactionLifecycle
 
 Open complete board
 
